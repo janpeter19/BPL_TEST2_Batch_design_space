@@ -5,6 +5,8 @@
 # 2026-09-28 - Brought back numpy since quite often used in the notebooks
 # 2026-09-28 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-24 - Added clean-up section at the end
+# 2026-12-08 - Adjusted clean-up list - added component_list_minimum
+# 2026-12-08 - Change to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -173,24 +175,8 @@ def describe(name, decimals=3):
     if name == "culture":
         print("Simplified text book model - only substrate S and cell concentration X")
 
-    elif name in ["broth", "liquidphase", "media"]:
-        """Describe medium used"""
-        X = model.get("liquidphase.X")[0]
-        X_description = model.get_variable_description("liquidphase.X")
-        X_mw = model.get("liquidphase.mw[1]")[0]
-
-        S = model.get("liquidphase.S")[0]
-        S_description = model.get_variable_description("liquidphase.S")
-        S_mw = model.get("liquidphase.mw[2]")[0]
-
-        print()
-        print("Reactor broth substances included in the model")
-        print()
-        print(X_description, "    index = ", X, "molecular weight = ", X_mw, "Da")
-        print(S_description, "index = ", S, "molecular weight = ", S_mw, "Da")
-
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -211,8 +197,8 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck
-del model, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
