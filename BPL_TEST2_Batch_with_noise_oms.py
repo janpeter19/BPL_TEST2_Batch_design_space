@@ -8,6 +8,7 @@
 # 2026-10-20 - Modify for oms
 # 2026-10-21 - More options specified
 # 2026-11-07 - Corrected opts_std to refer to self.model
+# 2026-12-10 - Change to time_discrete_states
 #------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -77,7 +78,7 @@ options.append("self.model.setTolerance(1e-6)")
 simulationTime = 5.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {} 
+time_discrete_states = {} 
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ['bioreactor', 'bioreactor.culture']
